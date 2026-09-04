@@ -1,0 +1,14 @@
+# Where non-original skills came from.
+grill-me grilling handoff to-questionnaire wait-what writing-for-agents
+    https://github.com/mattpocock/skills/tree/main/skills/productivity  (fetched 2026-08-23)
+research-two-modes research-derisk
+    anthropic-skills plugin bundle  (copied 2026-08-23)
+pstack skills (except unslop)
+    https://github.com/cursor/plugins/tree/main/pstack  v0.14.7 (fetched 2026-09-02)
+    previous bro and teach are backed up under .pstack-backups/2026-09-02/
+codecraft
+    distilled from https://github.com/deepseek-ai/deepseek-harness  (read 2026-09-03; see codecraft/SOURCES.md)
+ml-research/*  (add-dataset add-pallas-kernel background-research debug manage-expensive-run model-training-experiment profile-training run-research task-logbook wandb-reporting write-tests data-designer explain-back-coach)
+    marin community repo  (moved into ml-research/ 2026-09-03)
+.trash-2026-09-03/
+    NVIDIA skills, 4 Pocock skills, 16 pstack skills + .pstack-backups, moved 2026-09-03; rm -rf when sure

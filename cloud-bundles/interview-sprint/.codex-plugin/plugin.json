@@ -1,0 +1,18 @@
+{
+  "name": "interview-sprint",
+  "version": "0.1.0",
+  "description": "Rewrite interview material in direct, plain human language.",
+  "author": {
+    "name": "Johnny"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Interview Sprint",
+    "shortDescription": "Make interview writing direct and human.",
+    "longDescription": "Interview Sprint removes generic AI phrasing and restates dense material in concise, plain human language.",
+    "developerName": "Johnny",
+    "category": "Productivity",
+    "capabilities": ["skills"],
+    "defaultPrompt": "Rewrite my interview material in direct, plain human language."
+  }
+}
