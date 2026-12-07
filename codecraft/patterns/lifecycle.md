@@ -46,7 +46,24 @@ Smell: `helper(ctx)` where `helper(session)` would do; persistence reading the s
 Spawned commands get an environment with `*KEY*`, `*SECRET*`, `*TOKEN*`, `*PASSWORD*` removed. Temp and spill files use a 0700 directory, random names, exclusive owner-only opens (`wx`, 0o600).
 
 Smell: `spawn(cmd, {env: process.env})`; `/tmp/${name}.json`.
+Check: spawn a child that prints its environment; no secret-shaped name appears.
+
+## Write-then-rename
+
+A file that other code reads (state, cache, checkpoint, generated config) is written to a temporary name in the same directory, flushed and fsynced, then renamed onto its final name. Rename is atomic within one filesystem, so a reader sees the old version or the new one, never half of either. A writer killed mid-write otherwise leaves a truncated file that parses as corrupt, or worse, parses. Object stores and cross-filesystem moves have no atomic rename: write the payload, then a commit marker last, and have readers require the marker.
+
+```
+tmp = dir / f".{name}.{random()}.tmp"
+write(tmp, data); fsync(tmp)
+rename(tmp, dir / name); fsync(dir)
+```
+
+Smell: `open(final_path, "w")` on a file another process reads; a temp file in `/tmp` renamed onto a different filesystem; a reader that accepts an uncommitted directory.
+Check: kill the writer mid-write; the reader still loads the previous complete version.
 
 ## Unlink link-shaped paths
 
 `lstat` → `isSymbolicLink` → `unlink`. Recursive removal only on paths known to be real directories; recursive `rm` follows a junction into its target.
+
+Smell: `rm -rf` or `rmtree` on a path that came from config or user input with no `lstat`.
+Check: point the path at a symlink to a scratch directory; removal deletes the link and leaves the target intact.

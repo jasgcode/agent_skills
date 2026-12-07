@@ -1,0 +1,60 @@
+# agent_skills
+
+My skills for Claude Code, Codex and Cursor, kept in one place and linked into
+each harness. `AGENTS.md` here is my global tool policy (uv, bun/pnpm), not
+documentation for this repo.
+
+## Layout
+
+| Path | What it is |
+| --- | --- |
+| `<name>/SKILL.md` | A skill. Top-level skills are what `bin/sync-skills.sh` links. |
+| `<name>/references/` | Material a skill reaches by pointer, loaded only when needed. |
+| `<name>/agents/openai.yaml` | Codex-only metadata (display name, invocation policy). |
+| `ml-research/` | One skill for ML research and training: a router SKILL.md with stage references (Pallas kernel notes under `references/pallas/`). |
+| `bin/` | `sync-skills.sh` (link into harnesses), `skills.py` (validate, package). |
+| `hooks/` | Claude Code hooks registered in `~/.claude/settings.json`. |
+| `.sources` | Where each non-original skill came from, and when. |
+| `.sync-exclude` | `<harness> <glob>` rules that keep a skill out of one harness. |
+
+## Commands
+
+```bash
+bin/sync-skills.sh --dry-run          # preview links into ~/.claude, ~/.codex, ~/.cursor
+bin/sync-skills.sh                    # apply
+uv run bin/skills.py validate         # lint every skill (CI runs this)
+uv run bin/skills.py validate --strict
+uv run bin/skills.py package why how  # zips in dist/ for claude.ai Settings > Skills
+```
+
+## Adding or changing a skill
+
+Write it with the `writing-for-agents` skill, then run `validate`. It enforces
+the [Agent Skills spec](https://agentskills.io/specification) and Anthropic's
+[authoring guide](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices):
+
+- `name` matches the directory: 1-64 chars, lowercase letters, digits, single hyphens.
+- `description` is at most 1,024 chars, says what the skill does and when to
+  use it, and is written in the third person.
+- `SKILL.md` stays under 500 lines; push the rest into `references/` and link
+  each file from `SKILL.md` directly (one hop, not a chain).
+- Reference files over 100 lines open with a table of contents.
+- Every relative link resolves.
+- Two skills with the same `name` (say, a top-level skill and a copy in a
+  collection) are identical.
+
+Invocation policy is per host and does not travel through a symlink. A skill
+that should only run when typed needs both `disable-model-invocation: true` in
+`SKILL.md` (Claude Code) and `policy.allow_implicit_invocation: false` in
+`agents/openai.yaml` (Codex). `validate --strict` lists skills where the two
+disagree.
+
+claude.ai accepts only `name`, `description`, `license`, `compatibility`,
+`metadata` and `allowed-tools` in frontmatter. `package` strips the other
+keys and drops `agents/`, so a skill can keep its host-specific fields here.
+
+## Third-party skills
+
+Record the source, version or commit, and fetch date in `.sources` when you
+copy a skill in. Local edits to a copied skill are forks: note them there too,
+so a later upstream refresh does not overwrite them silently.

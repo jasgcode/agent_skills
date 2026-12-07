@@ -8,6 +8,9 @@
 | Model- or user-visible output | recorded-session snapshot replayed keylessly through the shipped profile |
 | A published entry path (bin, worker, shared singleton) | built-artifact smoke under the plain runtime |
 | A provider against a real API | real-API e2e, self-skipping without the key |
+| Model, loss, or kernel code | correctness probes on the smoke config ([numerics-and-data.md](../research/numerics-and-data.md)) |
+| Training loop, checkpointing, data order | kill-and-resume on the smoke config ([training-loops.md](../research/training-loops.md)) |
+| A metric or eval harness | hand-computed metric tests; recompute from saved predictions ([evaluation.md](../research/evaluation.md)) |
 | Docs | the doc gates |
 
 Run what the surface needs. The full suite is CI's job. Report only commands actually run.
@@ -32,7 +35,7 @@ Introduce the regression, watch red, revert. Green without the guard is decorati
 
 ## Coverage finds dead code
 
-Per-file 100% line coverage as the gate. An uncovered line is usually code to delete, not a test to add. Coverage proves lines ran, not that the feature works.
+An uncovered line is usually code to delete, not a test to add. Where the repo gates coverage, gate per file, so one well-tested file cannot hide an untested one. Coverage proves lines ran, not that the feature works.
 
 ## Own every resource
 
@@ -44,4 +47,4 @@ When behavior changes on purpose, change the tests and say why in the PR. Keep c
 
 ## Plan tiers at design time
 
-A new seam, lifecycle path, or transcript variant names its required tiers (unit, real composition, e2e, snapshot) when planned, and adds missing harness support in the same change.
+A new seam, lifecycle path, transcript variant, or model variant names its required tiers (unit, real composition, e2e, snapshot, smoke config) when planned, and adds missing harness support in the same change.

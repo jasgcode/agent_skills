@@ -29,11 +29,15 @@ Before spawning reviewers, state the intent explicitly. What is this code trying
 - PR description if one exists
 - The code itself
 
-Write one clear paragraph. Reviewers challenge whether the work achieves the intent well, not whether the intent itself is correct. If you're unsure about the intent, ask the user before proceeding.
+Write one clear paragraph. Reviewers challenge whether the work achieves the intent well, not whether the intent itself is correct. Infer routine gaps from context and state assumptions. Ask only when missing intent would materially change the review; continue independent inspection while awaiting the answer.
 
 ## Step 3, Spawn Reviewers
 
-Launch all reviewers in a single message using the Task tool. Use the `interrogate reviewers` list from `~/.cursor/rules/pstack-models.mdc` when present, one reviewer per entry, extending or shrinking the Reviewer A/B/C/D labels below to the configured entry count; otherwise use the table defaults.
+Launch independent reviewers concurrently using the current host's collaboration
+tools and supported arguments. Use the `interrogate reviewers` list from
+`~/.cursor/rules/pstack-models.mdc` when present, one reviewer per entry;
+otherwise use available models from the table below. These names are preferences,
+not required dependencies. Keep reviews read-only.
 
 | Subagent | Default model |
 |----------|---------------|
@@ -47,7 +51,14 @@ For each reviewer:
 - `model`: the configured `interrogate reviewers` entry, or the table default with no configured line
 - `readonly`: `true`
 
-If a model slug is rejected as unresolvable when you try to spawn the subagent, check the valid slugs in the Task tool's error message, pick the closest equivalent (prefer the highest-reasoning tier of the same family), spawn with the valid slug, and open a separate PR to update the configured value or default table. Do not block the review on the slug issue. If the configured value is `inherit-parent` or `auto`, omit `model` instead; never treat those aliases as broken slugs or enter this fallback for them.
+If a configured model is unavailable, use a supported alternative or inherit
+the current model and disclose the substitution. If the user explicitly
+requested that model, report its unavailability and complete independent review
+work without claiming that model participated. For `inherit-parent` or `auto`,
+omit the model override. If collaboration tools are unavailable, review directly
+and disclose that the result is a single-agent review. Report configuration
+problems with the result; repair configuration only when requested. Multiple
+agents using one model are not a multi-model review.
 
 Read `references/reviewer-prompt.md` and fill in the template with:
 1. The stated intent

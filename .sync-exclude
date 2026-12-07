@@ -1,0 +1,16 @@
+# Skills bin/sync-skills.sh keeps out of a given harness: it won't link them
+# and prunes any existing link. One rule per line: <harness> <name-or-glob>.
+# <harness> is the dot-dir name without the dot (claude, codex, cursor).
+
+# Claude Code's native skills and plugins cover these now (2026-10-06).
+# why/how/architect: ~/.claude/skills holds upstream cursor/plugins copies
+# installed directly (2026-12-07, see .sources); don't link the forks over them.
+claude architect
+claude blast-radius
+claude how
+claude interrogate
+claude tdd
+claude technical-writing
+claude typescript-best-practices
+claude unslop
+claude why

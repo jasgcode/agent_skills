@@ -25,3 +25,4 @@ Check: reference a missing id; the load fails with that id in the message.
 A public default, operation set, or format needs a current consumer or prior art. Without that, require an explicit value or leave the option out. Configurability alone justifies nothing.
 
 Smell: a default chosen because something had to be there; a public option with zero call sites.
+Check: grep each new option for a setter outside tests; zero hits means remove it.

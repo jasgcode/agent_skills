@@ -23,7 +23,7 @@ Generate every catalog that can be generated and gate the diff. A hand-kept list
 
 ## Decision records
 
-Every change to behavior, architecture, a cross-file contract, process, tests, or an on-disk, wire, or config format adds or updates one in the same PR.
+Every change to behavior, architecture, a cross-file contract, process, tests, or an on-disk, wire, or config format adds or updates one in the same PR. Use the repo's record convention when it has one. The layout below is for repos adopting one.
 
 ```
 notes/{proposed|implemented|rejected}/{feature|bug-fix|simplification|architecture|process|testing}/yyyy-mm-dd-topic.md

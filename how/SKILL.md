@@ -11,7 +11,16 @@ Explore the codebase to answer "how does X work?" questions. Produce clear archi
 Two modes:
 
 1. **Explain** (default). Explore the codebase and produce a clear explanation
-2. **Critique.** Explain first, then spawn multiple models to independently identify architectural issues
+2. **Critique.** Explain first, then review architectural issues, using independent reviewers when useful.
+
+## Tool availability
+
+Use the current host's collaboration tools and supported arguments. The model
+names below are preferences when available, not required dependencies. Honor an
+explicitly requested model; if unavailable, disclose that limitation. Otherwise
+use an available configured model or inherit the current model. If collaboration
+tools are unavailable, perform the work directly and describe the review actually
+performed. Keep exploration and review read-only.
 
 ## Explain Mode
 
@@ -29,7 +38,7 @@ Identify the scope. If ambiguous, state your best-guess interpretation before ex
 **Assess complexity to decide the approach:**
 
 - **Simple** (a single module, a small utility, a narrow question like "how does function X work"): skip explorer agents; the explainer explores and explains in a single pass. Go to Step 2b.
-- **Complex** (a subsystem spanning multiple files/services, a cross-cutting feature, a full architectural overview): spawn parallel explorer agents first, then hand off to the explainer. Go to Step 2a.
+- **Complex** (a subsystem spanning multiple files/services, a cross-cutting feature, a full architectural overview): use parallel explorers when independent slices would save time or improve coverage. Go to Step 2a, or explore directly when delegation adds overhead.
 
 When in doubt, lean simple. You can always spawn explorers if the explainer hits a wall.
 
@@ -62,29 +71,23 @@ Then proceed to Step 3.
 
 ### Step 2b. Direct Explain (simple questions)
 
-Spawn a single Task subagent that explores and explains in one pass:
-
-- `subagent_type`: `generalPurpose`
-- `model`: your configured how-explainer model (default `claude-fable-5-1-thinking-max`)
-- `readonly`: `true`
-
-The agent does its own exploration (Glob, Grep, Read) and writes the explanation directly. Read `references/explainer-prompt.md` for the communication style and output format. Same structure, just no explorer findings as input.
+Explore and explain directly in the current agent. Read the relevant code and
+trace the path needed to answer the question. Use `references/explainer-prompt.md`
+for communication guidance. A separate explainer is optional when it adds value.
 
 Proceed to Step 4.
 
 ### Step 3. Synthesize (complex questions only)
 
-Once all explorers return, spawn a single Task subagent to synthesize their findings into one coherent explanation:
-
-- `subagent_type`: `generalPurpose`
-- `model`: your configured how-explainer model (default `claude-fable-5-1-thinking-max`)
-- `readonly`: `true`
-
-The explainer gets all explorers' findings and writes the human-facing explanation (output format below). Read `references/explainer-prompt.md` for the full prompt template. The explainer reconciles overlapping findings, resolves contradictions, and weaves the slices into a unified picture.
+Once explorers return, reconcile their findings and resolve contradictions
+against the code. Synthesize directly, or delegate to an explainer when the
+volume warrants it. Use `references/explainer-prompt.md` for guidance and pass
+all relevant findings if delegating.
 
 ### Step 4. Present
 
-Present the explainer's output to the user. You may lightly edit for clarity or add context from the conversation, but don't substantially rewrite. The explainer's communication is the product.
+Present an explanation grounded in the code and sized to the question. Verify
+material claims from delegated findings and revise the explanation as needed.
 
 ### Output Format
 
@@ -110,11 +113,16 @@ Run the full explain flow above (Steps 1-4). You must understand the architectur
 
 ### Step 2. Spawn Critics
 
-After the explanation is complete, spawn one architectural critic per model in your configured how-critics list (defaults `claude-fable-5-1-thinking-max`, `gpt-5.6-sol-max`, `grok-4.6-fast-xhigh`, `claude-opus-5-thinking-xhigh`), all in a single message.
+After grounding the explanation, use independent critics when the scope or
+uncertainty warrants them, or when the user requests multiple reviewers.
+For a narrow critique, review directly. When delegating, use available models
+from your configured how-critics list (defaults `claude-fable-5-1-thinking-max`,
+`gpt-5.6-sol-max`, `grok-4.6-fast-xhigh`, `claude-opus-5-thinking-xhigh`) and run
+independent reviews concurrently.
 
 For each critic:
 - `subagent_type`: `generalPurpose`
-- `model`: one model from the configured how-critics list. These are minimum reasoning levels. The lead should escalate any model when the architecture warrants deeper analysis.
+- `model`: an available model from the configured how-critics list, with reasoning appropriate to the task.
 - `readonly`: `true`
 
 Read `references/critic-prompt.md` for the prompt template. Each critic gets:

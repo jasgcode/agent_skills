@@ -19,6 +19,7 @@ Check: each denial rule has a test that calls the executor directly.
 Policy that must not be reordered registers as a guard: it can deny or abstain, and its position is protected. Reorderable policy (hooks, approval, metrics) is ordinary middleware. See [execution-pipeline.md](../architecture/execution-pipeline.md).
 
 Smell: sandbox or deny-list logic whose effect depends on registration order.
+Check: reverse the middleware registration order; every guard outcome is unchanged.
 
 ## Current owner and need
 

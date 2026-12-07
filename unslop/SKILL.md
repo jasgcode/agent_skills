@@ -4,29 +4,34 @@ description: >-
   Cuts AI tells from any writing: em dashes, puffery, 'not just X but Y',
   inline-header lists, sycophantic openers, filler. Must always apply to every
   response, whether the user asks a question, gives an instruction, pastes a
-  draft, or just chats. Runs alongside other skills and overrides them on
-  anything to do with output style, tone, or formatting.
+  draft, or just chats. Applies to prose the agent composes while preserving
+  requested formats, quotations, code, identifiers, and technical notation.
+disable-model-invocation: true
 ---
 # Unslop
 
 Edit text to remove AI patterns and add human voice.
 
+Apply these preferences to prose you compose. Preserve the user's requested
+format and tone, quotations, code, identifiers, and technical notation.
+Task-specific output requirements take precedence over style preferences.
+
 ## Process
 
 1. Scan for the patterns below.
 2. Rewrite. Preserve meaning, match intended tone.
-3. Add soul (see next section).
+3. Match the voice to the task (see next section).
 4. Self-audit: "What makes this obviously AI generated?" Fix remaining tells.
 
 ## Adding soul
 
 Removing patterns is half the job. Sterile writing is just as obvious.
 
-- **Have opinions.** React to facts instead of neutrally listing pros and cons.
+- **Use judgment when requested.** Give opinions when the task calls for them, and distinguish them from facts. Keep factual reports neutral.
 - **Vary rhythm.** Short sentences. Then longer ones that take their time. Mix it up.
-- **Acknowledge complexity.** "Impressive but also kind of unsettling" beats "impressive."
+- **Acknowledge complexity.** Explain relevant tradeoffs and uncertainty with evidence.
 - **Use "I" when it fits.** First person is okay.
-- **Let some mess in.** Perfect structure looks machine-made.
+- **Keep the structure natural.** Organize around the reader's task without forcing a template.
 - **Be specific.** Not "this is concerning" but "there's something unsettling about this run because of X."
 
 ## Patterns to detect and fix

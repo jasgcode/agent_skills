@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # Sync ~/agent_skills into every harness skills dir that exists.
-# Idempotent: adds links for new skills, prunes links whose source is gone.
+# Idempotent: adds links for new skills, prunes links whose source is gone or
+# that SRC/.sync-exclude rules out for that harness.
 # Only ever touches symlinks that point back into SRC — real dirs (e.g. Codex's
 # .system) and links to anywhere else are left alone.
 set -euo pipefail
 
 SRC="${AGENT_SKILLS_DIR:-$HOME/agent_skills}"
+EXCLUDE_FILE="$SRC/.sync-exclude"
 TARGETS=(
   "$HOME/.claude/skills"
   "$HOME/.codex/skills"
@@ -18,6 +20,18 @@ run() { if (( DRY )); then echo "would: $*"; else "$@"; fi; }
 
 [[ -d "$SRC" ]] || { echo "sync-skills: no such dir: $SRC" >&2; exit 1; }
 
+# excluded HARNESS SKILL: true if a "<harness> <glob>" rule in EXCLUDE_FILE matches.
+excluded() {
+  [[ -f "$EXCLUDE_FILE" ]] || return 1
+  local harness glob
+  while read -r harness glob || [[ -n "$harness" ]]; do
+    [[ -z "$harness" || "$harness" == \#* ]] && continue
+    # $glob unquoted on purpose: [[ == ]] then does glob matching.
+    [[ "$harness" == "$1" && "$2" == $glob ]] && return 0
+  done < "$EXCLUDE_FILE"
+  return 1
+}
+
 # Skill names = immediate subdirs of SRC containing a SKILL.md.
 skills=()
 for d in "$SRC"/*/; do
@@ -28,8 +42,10 @@ for target in "${TARGETS[@]}"; do
   # Only sync harnesses that are actually installed (parent dir exists).
   [[ -d "$(dirname "$target")" ]] || continue
   [[ -d "$target" ]] || run mkdir -p "$target"
+  harness="$(basename "$(dirname "$target")")"; harness="${harness#.}"
 
   for name in "${skills[@]}"; do
+    excluded "$harness" "$name" && continue
     link="$target/$name"
     want="$SRC/$name"
     if [[ -L "$link" ]]; then
@@ -46,12 +62,12 @@ for target in "${TARGETS[@]}"; do
     fi
   done
 
-  # Prune: our links whose source no longer qualifies as a skill.
+  # Prune: our links whose source no longer qualifies as a skill, or is excluded here.
   for link in "$target"/*; do
     [[ -L "$link" ]] || continue
     tgt="$(readlink "$link")"
     case "$tgt" in "$SRC"/*) ;; *) continue ;; esac
-    [[ -f "$tgt/SKILL.md" ]] && continue
+    if [[ -f "$tgt/SKILL.md" ]] && ! excluded "$harness" "$(basename "$tgt")"; then continue; fi
     run rm "$link"; echo "pruned   $link"
   done
 done

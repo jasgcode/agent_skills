@@ -1,4 +1,0 @@
-interface:
-  display_name: "Explain-back Coach"
-  short_description: "Timed voice practice with direct feedback"
-  default_prompt: "Use $explain-back-coach to run a 3-minute explanation practice on a topic I choose."

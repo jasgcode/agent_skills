@@ -4,7 +4,7 @@ A seam is a swappable capability with three roles. Filesystem, shell, subprocess
 
 | Role | Owns | Shell example |
 |---|---|---|
-| Definition | The interface, its vocabulary types, its `ctx.<key>`. An abstract class or registry so it can carry identity and shared behavior. | `shell`: `ShellExecutor`, `ShellRequest`, `ShellSpec` |
+| Definition | The interface, its vocabulary types, its service key. An abstract class or registry so it can carry identity and shared behavior. | `shell`: `ShellExecutor`, `ShellRequest`, `ShellSpec` |
 | Provider | One implementation. Several coexist; config picks. | `bash-local`, `bash-sandbox` |
 | Consumer | Uses the service by key. Often a model-facing tool. | `tool-bash` |
 
@@ -20,7 +20,9 @@ Smell: a service method that exists for one tool's schema; a public method with 
 
 ## Required vs optional services
 
-Required services are declared dependencies, so the plugin waits for them. Optional ones are looked up at use with the absent branch handled. A required service is not defaulted.
+Required services are declared dependencies, so the plugin waits for them. Optional ones are looked up at use with the absent branch handled. A required service is never defaulted: a silent fallback Provider runs the wrong implementation and reports success.
+
+Smell: `services.get("shell") ?? new LocalShell()` for a required service; an optional lookup with no absent branch.
 
 ## Names say the role
 
