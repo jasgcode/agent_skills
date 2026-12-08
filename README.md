@@ -81,7 +81,17 @@ done
 cp /tmp/cursor-plugins/pstack/agents/comment-sicko.md ~/.claude/agents/
 ```
 
-Refresh by re-running this and updating the commit here and in `.sources`.
+Also `create-verification-skill` and `maintain-verification-skill` @ `ecaecf2`
+(2026-12-08): they generate and audit a project-local skill that drives the app
+the way a user does, to prove UI, CLI or service behavior at runtime.
+
+```bash
+for s in create-verification-skill maintain-verification-skill; do
+  cp -r /tmp/cursor-plugins/pstack/skills/$s ~/.claude/skills/
+done
+```
+
+Refresh by re-running these and updating the commits here and in `.sources`.
 
 ### claude.ai account skills
 
