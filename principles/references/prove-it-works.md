@@ -20,6 +20,10 @@ Choose verification based on what changed:
 Delegation: trust artifacts, not self-reports.
 When verifying delegated work, inspect the actual output artifact (git diff, file contents, runtime behavior), not the delegate's summary. Agents report what they intended, not always what happened.
 
+## Freeze the test before the implementation
+
+When a test is the spec for new work, commit it on its own first and confirm it fails for the intended reason. The implementation then leaves it untouched, which a machine can check: `git diff <test-commit> -- <test paths>` is empty at the end. A test the implementer may rewrite is a proxy for the spec, not the spec. When the test itself turns out wrong, fix it in its own commit with the reason, never inside the implementation.
+
 ## Script the check when you can
 
 Reuse an existing test or command when it supplies the evidence. Write a deterministic script when repeatability or error risk justifies it, and run it. A new verification file is optional; the evidence is what matters.

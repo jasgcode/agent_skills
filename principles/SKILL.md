@@ -1,6 +1,6 @@
 ---
 name: principles
-description: "Indexes 21 engineering principles (laziness protocol, boundary discipline, type-system discipline, prove it works, fix root causes, and more) and loads each full rule on demand. Use when a skill cites a principle by name, or when a design, refactor, debugging or verification choice needs a principled tiebreak."
+description: "Indexes 22 engineering principles (laziness protocol, boundary discipline, type-system discipline, prove it works, fix root causes, and more) and loads each full rule on demand. Use when a skill cites a principle by name, or when a design, refactor, debugging or verification choice needs a principled tiebreak."
 ---
 
 # Principles
@@ -32,15 +32,16 @@ the file holds the reasoning, the pattern, and the tests.
 
 ## Verification
 
-- [**prove-it-works**](references/prove-it-works.md): Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or 'it compiles.'
+- [**prove-it-works**](references/prove-it-works.md): Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or 'it compiles.' Freeze a spec test in its own commit before the implementation.
 - [**fix-root-causes**](references/fix-root-causes.md): Apply when debugging. Trace each symptom to its root cause and fix it there; reproduce first, ask why until you reach it, resist nil-check guards that silence crashes.
 - [**sequence-verifiable-units**](references/sequence-verifiable-units.md): Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how you stack commits and PRs. Break work into small units that each end in a verifiable state, check each before the next, and order delivery so the sequence proves itself to a reviewer.
 
 ## Delegation
 
 - [**guard-the-context-window**](references/guard-the-context-window.md): Apply when context is filling up: large outputs, long files, repeated reads, fan-out planning. Route bulk to subagents; keep summaries in the main thread, not raw payloads.
+- [**revert-and-replan**](references/revert-and-replan.md): Apply when a delegated run (agent, subagent, large generated change) misses. Revert to the last good state, fix the plan that produced the miss, and rerun fresh instead of patching through follow-ups.
 - [**never-block-on-the-human**](references/never-block-on-the-human.md): Use when a permission question would block authorized work. Reuse established authorization, make routine decisions within scope, and prepare a reviewable result before requesting missing approval.
 
 ## Meta
 
-- [**encode-lessons-in-structure**](references/encode-lessons-in-structure.md): Apply when you catch yourself writing the same instruction a second time, or notice a recurring correction. Encode the rule as a lint, metadata flag, runtime check, or script instead of more text.
+- [**encode-lessons-in-structure**](references/encode-lessons-in-structure.md): Apply when you catch yourself writing the same instruction a second time, or notice a recurring correction. Encode the rule as a lint, metadata flag, runtime check, or script instead of more text; a text rule is earned by a recurring mistake and points to its canonical source.

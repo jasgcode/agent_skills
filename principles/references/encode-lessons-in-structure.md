@@ -12,6 +12,8 @@ When you catch yourself writing the same instruction a second time:
 
 **Pick the strongest rung.** When more than one mechanism would work, choose the strongest the situation allows (an unrepresentable state that cannot compile, then a lint or banned API that fails CI, then a canonical helper, then a runtime check), because agents copy whatever the surrounding code already does and a weaker guard becomes the next template.
 
+**Earn each rule.** A text rule (an `AGENTS.md` line, a rules file, a skill step) enters when a mistake recurs, not in anticipation of one, because every line costs every reader on every run. Write it as one line that points to the canonical file, command, or example instead of restating it, so the source stays the single truth. Delete the rule once its mistake has stopped recurring or a check has taken it over.
+
 **Corollary:** Don't paper over symptoms. If the fix is structural, ONLY use the structural fix. The instruction IS the symptom.
 
 **Feedback loop:**
