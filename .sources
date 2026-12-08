@@ -17,7 +17,8 @@ why how architect arena no-comments  (+ ~/.claude/agents/comment-sicko.md)
     https://github.com/cursor/plugins/tree/main/pstack  @aa9d1df (fetched 2026-12-07)
     the repo's own why/how/architect are older forks with local portability edits; sync-skills.sh skips real dirs, so they never replace these
 create-verification-skill maintain-verification-skill
-    installed the same way as the pstack block above, from cursor/plugins pstack @ecaecf2 (fetched 2026-12-08)
+    copied unmodified into this repo from https://github.com/cursor/plugins/tree/main/pstack @ecaecf2 (fetched 2026-12-08);
+    also real dirs in ~/.claude/skills, which sync-skills.sh skips; Codex and Cursor get repo links
 .trash-2026-12-07/
     grilling, bro, half-ass, removed 2026-12-07 (bro and half-ass were never committed); rm -rf when sure
     workflows (skill + projects/do, projects/embody), removed 2026-12-07: project-specific, all tracked in git

@@ -55,6 +55,11 @@ keys and drops `agents/`, so a skill can keep its host-specific fields here.
 
 ## Third-party skills
 
+`create-verification-skill` and `maintain-verification-skill` are unmodified
+copies of cursor/plugins pstack @ `ecaecf2`. They generate and audit a
+project-local skill that drives the app the way a user does, to prove UI, CLI
+or service behavior at runtime. Both are manual-only (`/create-verification-skill`).
+
 Record the source, version or commit, and fetch date in `.sources` when you
 copy a skill in. Local edits to a copied skill are forks: note them there too,
 so a later upstream refresh does not overwrite them silently.
@@ -81,17 +86,7 @@ done
 cp /tmp/cursor-plugins/pstack/agents/comment-sicko.md ~/.claude/agents/
 ```
 
-Also `create-verification-skill` and `maintain-verification-skill` @ `ecaecf2`
-(2026-12-08): they generate and audit a project-local skill that drives the app
-the way a user does, to prove UI, CLI or service behavior at runtime.
-
-```bash
-for s in create-verification-skill maintain-verification-skill; do
-  cp -r /tmp/cursor-plugins/pstack/skills/$s ~/.claude/skills/
-done
-```
-
-Refresh by re-running these and updating the commits here and in `.sources`.
+Refresh by re-running this and updating the commit here and in `.sources`.
 
 ### claude.ai account skills
 
