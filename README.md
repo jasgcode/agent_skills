@@ -58,3 +58,35 @@ keys and drops `agents/`, so a skill can keep its host-specific fields here.
 Record the source, version or commit, and fetch date in `.sources` when you
 copy a skill in. Local edits to a copied skill are forks: note them there too,
 so a later upstream refresh does not overwrite them silently.
+
+## Skills from outside this repo
+
+Skills installed from elsewhere, which this repo does not manage. Reinstall
+them on a new machine with the steps below.
+
+### pstack (cursor/plugins)
+
+`why`, `how`, `architect`, `arena` and `no-comments` from
+[cursor/plugins `pstack/`](https://github.com/cursor/plugins/tree/main/pstack)
+@ `aa9d1df`, plus the `comment-sicko` agent that `no-comments` spawns. They sit
+in `~/.claude/skills/` as real directories, kept identical to upstream.
+`sync-skills.sh` skips anything that is not a symlink, so the repo's own `why`,
+`how` and `architect` forks never replace them in Claude.
+
+```bash
+git clone --depth 1 https://github.com/cursor/plugins /tmp/cursor-plugins
+for s in why how architect arena no-comments; do
+  cp -r /tmp/cursor-plugins/pstack/skills/$s ~/.claude/skills/
+done
+cp /tmp/cursor-plugins/pstack/agents/comment-sicko.md ~/.claude/agents/
+```
+
+Refresh by re-running this and updating the commit here and in `.sources`.
+
+### claude.ai account skills
+
+`why`, `how`, `architect` and `no-comments` are also uploaded to claude.ai
+(Settings → Capabilities → Skills) so they reach every Claude surface. Upload
+each as a zip of its skill folder. The `no-comments` zip also bundles the agent
+as `references/comment-sicko.md`, with a one-line pointer to it in step 1,
+because claude.ai has no subagent files.
