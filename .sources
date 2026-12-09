@@ -27,3 +27,9 @@ create-verification-skill maintain-verification-skill
     principle-* (21 dirs), merged into principles/ 2026-12-07: SKILL.md indexes them, bodies moved verbatim to principles/references/
 .trash-2026-09-03/
     NVIDIA skills, 4 Pocock skills, 16 pstack skills + .pstack-backups, moved 2026-09-03; rm -rf when sure
+socratic-mentor
+    original (2026-12-09), combining two sources:
+    topic branch adapted from https://github.com/janestreet/agent_skills socratic-tutor @45a7e47 (MIT, notice in
+    socratic-mentor/LICENSE-janestreet.txt); viva branch draws on the ideas (not text) of
+    https://github.com/fangdididi/diff-viva and hiendinhngoc/unknowns merge-quiz. Local additions: answer-key-first,
+    frame/trace/fade direction rule, shared loop across both branches.
