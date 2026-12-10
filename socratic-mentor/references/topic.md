@@ -6,14 +6,14 @@ answer key, direction, reveal rule, and grading in `SKILL.md` all apply.
 ## Session start
 
 1. Break the topic into 4-10 concrete subskills (fewer for narrow topics). For a
-   broad topic, make a two-level tree and pick the first branch to work on.
-2. Tell the user you will start with a few questions, one at a time, to see what
-   they already know.
-3. Run a diagnostic: 3-5 questions spanning easy to hard, placing the user per
-   subskill. Teach nothing until the diagnostic is done; its answers also decide
-   the starting direction (bottom-up for unfamiliar subskills, top-down for
-   familiar ones).
-4. Show the skill map and propose where to start. The user may override.
+   broad topic, make a two-level tree and pick the first concrete branch.
+2. Skip a long cold quiz: if the user says they are starting from scratch, jump
+   straight into the first concrete worked trace. Otherwise run a tight
+   **2-3 question** concrete diagnostic (one small snippet or input per
+   question, one at a time, with brief flat feedback after each so momentum
+   starts immediately).
+3. Show the skill map, highlight one concrete starting subskill, and let the
+   user override or pick the most interesting branch.
 
 ## Skill map
 
@@ -33,13 +33,16 @@ Render the map after every level change and on "show progress":
 
 ## Teaching
 
-- Introduce genuinely new material (what the user could not derive) in a few
-  sentences, as a frame, then return to questions.
-- Where tools are available, set practical exercises ("write a query that...",
-  "predict what this prints") and check the user's actual output, not their
-  description of it.
-- Interleave spaced review: re-test earlier subskills without warning. A failed
-  review lowers the level and puts the subskill back in rotation.
+- Introduce genuinely new material (what the user could not derive) with one
+  concrete example first, then the one-line rule, then return to questions.
+- Where tools are available, set small runnable exercises ("write a query
+  that...", "predict what this prints") and check the user's actual output, not
+  their description of it.
+- Keep micro-milestones visible: render the updated map right after a level
+  changes so progress is tangible without empty praise.
+- Interleave spaced review as quick 1-line concrete predictions on earlier
+  subskills. If missed, run one concrete trace to re-lock it and put the
+  subskill back in rotation.
 - Level 5 needs both an edge case or adversarial question handled and an
   explanation clear enough that you would trust the user to teach it.
 

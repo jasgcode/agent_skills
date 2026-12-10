@@ -12,6 +12,7 @@ TARGETS=(
   "$HOME/.claude/skills"
   "$HOME/.codex/skills"
   "$HOME/.cursor/skills"
+  "$HOME/.gemini/config/plugins/agent-skills/skills"
 )
 
 DRY=0

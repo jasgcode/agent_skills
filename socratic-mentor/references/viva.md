@@ -14,11 +14,13 @@ PR, use `gh pr diff`. State exactly what material you selected. Leave out
 generated files (lockfiles, build output, vendored code). Docs- or
 formatting-only changes have nothing to examine: say so and stop.
 
-## 2. Frame the intent first
+## 2. Anchor the intent
 
-Ask the user, before any code question: "In two sentences, what should this
-change do, and what must it not break?" This is the top-down frame for the whole
-viva, and it is the yardstick for `INTENT_MISMATCH` later.
+Ask the user: "In one or two sentences, what concrete behavior should this
+change produce, and what must it not break? (Or say 'start from the code' to
+build the intent bottom-up from the first anchor.)" This becomes the yardstick
+for `INTENT_MISMATCH` later. If built bottom-up, state the inferred intent after
+the first anchor and have the user confirm it.
 
 ## 3. Pick the anchors
 
@@ -31,13 +33,14 @@ Read the surrounding code for each anchor and write its answer key.
 
 ## 4. Examine
 
-- One question per anchor at a time, citing `file:line`, about consequences:
-  "what happens if this runs twice?", "what does this return for a non-admin
-  caller?", "why does this sleep `2 ** attempt` seconds?"
+- One anchor and one question at a time, citing `file:line` and quoting the
+  relevant lines inline so the user does not have to juggle tabs.
+- **Start bottom-up on each anchor**: give one concrete input or state hitting
+  `file:line` ("a non-admin sends `POST /refund` with `amount=0` — what happens
+  step by step?"), trace the path, then ask for the general invariant or failure
+  mode ("what does this guarantee?", "what breaks if this runs twice?").
 - **Closed chat, open code**: the user may read, run, and debug the code, but
   not scroll back to an explanation you or another agent gave earlier.
-- Descend bottom-up on an anchor the user cannot explain: trace one concrete
-  input through it, then ask for the rule.
 
 ## 5. Watch for intent mismatch
 

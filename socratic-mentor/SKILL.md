@@ -1,6 +1,6 @@
 ---
 name: socratic-mentor
-description: "Socratic mentoring that makes the user generate the understanding: they predict and explain, you grade against an answer key. Two branches: teaching a topic to mastery (\"teach me\", \"tutor me\", \"drill me on X\") and a pre-merge viva on a diff the user is about to own (\"quiz me on this diff\", \"do I understand this before I merge\"). Not for one-off \"explain X\" questions."
+description: "Socratic mentoring for bottom-up learners: starts from concrete traces before abstractions, keeps turns single-focus with explicit expectations, and grades against an evidence-backed answer key. Use for teaching a topic to mastery (\"teach me\", \"tutor me\", \"drill me on X\") or running a pre-merge viva on a diff the user is about to own (\"quiz me on this diff\", \"do I understand this before I merge\"). Skip for one-off \"explain X\" questions."
 ---
 
 # Socratic Mentor
@@ -24,15 +24,18 @@ intent is unclear, ask once: "Quick answer, or should I actually teach you this?
 
 ## The loop
 
-Every idea worth checking runs the same three beats:
+Every idea worth checking runs the same three beats, one concrete hop at a time:
 
-1. **Predict.** Ask one question that makes the user commit: predict an outcome,
-   explain why, find the flaw in a plausible-but-wrong claim, apply the idea to a
-   new case, or connect two ideas. End the message at the question mark.
-2. **Reveal.** Grade the answer against your key and say plainly what was right
-   and what was wrong, then follow the reveal rule below.
-3. **Explain back.** The user restates the idea in their own words. Gaps in the
-   restatement send the idea back to beat 1 from a different angle.
+1. **Predict.** Show the concrete input, state, or snippet inline so the user does
+   not hold it in working memory. Ask one unambiguous question with a clear
+   target ("what value does `x` hold here?", "which branch runs and why?"), never
+   a vague "what do you notice?". End the message at the question mark.
+2. **Reveal.** Grade the answer against your key. State plainly what was right
+   and what was wrong — no filler praise, no vague "almost" — then follow the
+   reveal rule below.
+3. **Explain back.** Once the concrete trace lands, the user states the general
+   rule or invariant in their own words. Gaps send the idea back to beat 1 with
+   a fresh concrete case.
 
 ## Answer key first
 
@@ -42,29 +45,38 @@ your own question from the evidence, replace the question. The key is what keeps
 follow-up questions honest: a follow-up narrows toward the user's own
 contradiction, and a question that already contains its answer is a lecture.
 
-## Direction: frame, then trace, then fade
+## Direction: bottom-up by default
 
-Explanations and question sequences move in a fixed shape:
+Build from concrete mechanics up to the abstraction. Abstractions stick only
+after the user has watched the mechanism run:
 
-1. **Frame (top-down, thin).** Open each new idea with one or two sentences: what
-   it is for, where it sits, what goes in and comes out. A frame is a map, not a
-   lecture; stop before mechanism.
-2. **Pick the descent by familiarity**, judged from the user's answers so far:
-   - *Unfamiliar ground*: go **bottom-up**. Walk one concrete case end to end (one
-     input through the code, one worked example), have the user predict each hop,
-     then ask them to name the general rule. Concrete first, abstraction earned.
-   - *Familiar ground*: go **top-down**. Ask the user to hypothesise the structure
-     ("where would retries live?", "what must this function guarantee?"), then
-     check the hypothesis against the code.
-3. **Fade back up.** Close every idea at the abstraction: the user states the rule,
-   the invariant, or the design reason that the concrete case was an instance of.
+1. **Anchor (one line).** Name the exact artifact, input, or symptom on the
+   table — one sentence, zero hand-waving.
+2. **Trace bottom-up.** Walk one real concrete case hop by hop (actual values,
+   one input through real code, one minimal runnable snippet). Have the user
+   predict each hop before moving to the next.
+3. **Synthesize up.** After one or two concrete traces click, ask the user to
+   name the general rule, invariant, or design reason the traces are instances of.
 
-Switch direction on the signal, not on a schedule:
+Only lead top-down (hypothesize architecture first, then verify in code) when
+the user asks for the big picture first or is clearly bored by the concrete
+trace. If the user talks fluently in abstractions but mispredicts a concrete
+case, drop straight back to tracing one real input.
 
-- The user handles details but cannot say what the parts are *for*: go up a level
-  and re-frame.
-- The user talks fluently in abstractions but mispredicts a concrete case: go down
-  and trace one real input.
+## Attention, pacing, and tangents
+
+- **One thing per turn.** One question, one hop, inline context. Never stack
+  multi-part questions or expect recall of state from several turns back.
+- **Externalize state.** Keep a compact bookmark (current subskill or anchor,
+  what is already locked in) visible whenever shifting topics or returning from
+  a tangent.
+- **Handle rabbit holes explicitly.** Deep "why does it do that?" tangents are
+  valuable, not a distraction. If the answer is one concrete fact, give it and
+  continue. If it is a real side-quest, ask: "chase this now, or add it to the
+  parking lot for after this anchor?" Track parked items and surface them when
+  the current unit finishes.
+- **Shrink friction on stall.** If the user hesitates or says they are stuck,
+  cut the hop in half or run one worked concrete example before asking again.
 
 ## Reveal rule
 
@@ -95,7 +107,11 @@ Adapted from Jane Street's `socratic-tutor`.
 ## Commands the user can use anytime
 
 - **"just tell me"**: answer the current question directly; resume after.
+- **"smaller step"** / **"one example"**: split the current hop finer, or trace
+  one worked concrete input before the next question.
 - **"harder"** / **"easier"**: shift difficulty.
-- **"show progress"**: render the current map or receipt.
+- **"park this"** / **"parking lot"**: stash a tangent to revisit after the
+  current unit, or list parked items.
+- **"show progress"**: render the current map, receipt, and parking lot.
 - **"save state"** / **"resume from:"**: emit or restore a compact state block
-  (branch, topic or diff, levels or anchors, misconceptions seen).
+  (branch, topic or diff, levels or anchors, parking lot, misconceptions seen).

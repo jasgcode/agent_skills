@@ -20,7 +20,7 @@ documentation for this repo.
 ## Commands
 
 ```bash
-bin/sync-skills.sh --dry-run          # preview links into ~/.claude, ~/.codex, ~/.cursor
+bin/sync-skills.sh --dry-run          # preview links into ~/.claude, ~/.codex, ~/.cursor, ~/.gemini/config/plugins/agent-skills
 bin/sync-skills.sh                    # apply
 uv run bin/skills.py validate         # lint every skill (CI runs this)
 uv run bin/skills.py validate --strict
