@@ -2,7 +2,7 @@
 
 The branch of [`socratic-mentor`](../SKILL.md) for a specific change the user is
 about to merge, adopt, or inherit. The loop, answer key, reveal rule, and grading
-in `SKILL.md` all apply. The viva tests the user, never you.
+in [coaching](coaching.md) all apply. The viva tests the user, never you.
 
 ## 1. Resolve the change
 

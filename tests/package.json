@@ -1,0 +1,10 @@
+{
+  "name": "study-hq-tests",
+  "private": true,
+  "scripts": {
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

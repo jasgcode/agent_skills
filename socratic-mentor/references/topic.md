@@ -1,7 +1,7 @@
 # Topic branch: teach to mastery
 
 The branch of [`socratic-mentor`](../SKILL.md) for learning a subject. The loop,
-answer key, direction, reveal rule, and grading in `SKILL.md` all apply.
+answer key, direction, reveal rule, and grading in [coaching](coaching.md) all apply.
 
 ## Session start
 

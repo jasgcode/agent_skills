@@ -1,9 +1,18 @@
 # Where non-original skills came from.
+catch-up
+    original read-only workflow informed by Theo Browne's tstack catch-up (read 2026-12-17)
+    https://github.com/t3dotgg/tstack/blob/main/skills/catch-up/SKILL.md
+adaptive-study-coach systems-explainer study-project-setup study-hq toy-fork-practice
+    portable revisions of the user's synced Claude study skills, 2026-12-17. Toy Fork incorporates
+    the scenario and reading path from ~/practice/skill-patches/toy-fork-practice/SKILL.v4.md.
+    study-hq/assets/index.html derives from ~/practice/projects-hq/index.html (2026-12-09).
+    This repo owns these revisions. Leave the account-managed synced cache alone.
 grill-me grilling handoff to-questionnaire wait-what writing-for-agents
     https://github.com/mattpocock/skills/tree/main/skills/productivity  (fetched 2026-08-23)
 research-two-modes research-derisk
     anthropic-skills plugin bundle  (copied 2026-08-23)
 pstack skills (except unslop)
+    Local principles fork uses a compact index and expands reader load guidance for handoffs.
     https://github.com/cursor/plugins/tree/main/pstack  v0.14.7 (fetched 2026-09-02)
     previous bro and teach are backed up under .pstack-backups/2026-09-02/
 codecraft

@@ -25,7 +25,69 @@ bin/sync-skills.sh                    # apply
 uv run bin/skills.py validate         # lint every skill (CI runs this)
 uv run bin/skills.py validate --strict
 uv run bin/skills.py package why how  # zips in dist/ for claude.ai Settings > Skills
+bin/package-study.sh                 # study and catch-up zips plus plain Markdown prompts
 ```
+
+## Shared understanding
+
+[Understanding](understanding/SKILL.md) uses the same private local SQLite file
+across agents running under one home directory. It starts empty and creates
+`~/.local/state/agent-understanding/concepts.sqlite3` on the first write.
+Each concept has a short observation, evidence type and date. A lookup matches
+topic words and returns up to three observations under 90 days old. The oldest
+entries drop out after 64 concepts. Older hidden entries remain available for
+inspection until overwritten, evicted or deleted. These limits are adjustable
+design defaults. The file is permission-restricted and unencrypted.
+
+Say “What do you remember about my understanding?”, “I only saw that example,
+correct the note”, “forget queue acknowledgments”, “pause learning memory” or
+“resume learning memory”. A pause keeps existing entries. “Clear learning
+memory” removes them. To run the isolated tests, use `uv run tests/understanding.py`.
+
+On a new machine, sync skills and add [the short instruction](docs/understanding-instructions.md)
+to the agent's user instructions, adjusting the checkout path if needed.
+Cursor can discover the skill via the synced link. Agent selection and local
+write access depend on the host. Sandboxes may require approval for a save.
+Browser-only Study HQ and plain chats have no access to the file. Use
+`dist/understanding.md` for within-chat adaptation.
+
+## Returning to work
+
+Say **“catch me up”** in a repo to get the engineering goal, what actually
+works, and one next move. [Catch up](catch-up/SKILL.md) checks local edits,
+branch history, and available PR or debugging evidence. Scope it with
+“what changed on main since yesterday?” or “where did I leave off on the
+timeout bug?” The recap is read-only. “Catch me up and continue” also resumes the task.
+“Leave me a checkpoint” prepares a short note for next time. For a plain chat,
+use the packaged `dist/catch-up.md`.
+
+## Learning
+
+Start with the question or the work in front of you. The tutor follows a single
+case, picking the next move from what you already understand. “Too much” narrows
+the current step. “Catch me up” restores the thread without a test. The
+[research notes](docs/learning-design.md) explain the design and its limits.
+
+| Request | Skill |
+| --- | --- |
+| “Why does a filter that catches 90% of spam flag mostly good mail?” | [systems-explainer](systems-explainer/SKILL.md) |
+| “Quiz me on this diff before I merge.” | [socratic-mentor](socratic-mentor/SKILL.md) |
+| “I think changing the threshold will fix it. Test my reasoning.” | [adaptive-study-coach](adaptive-study-coach/SKILL.md) |
+| “Let me build a small version of the worker in this repo.” | [toy-fork-practice](toy-fork-practice/SKILL.md) |
+| “Turn these lectures into a path toward the final project.” | [study-project-setup](study-project-setup/SKILL.md) |
+| “Make a Study HQ lesson from this conversation.” | [study-hq](study-hq/SKILL.md) |
+
+For agents without skill discovery, attach the generated `dist/tutor.md` or paste
+it into their instructions. For a browser, open [Study HQ](study-hq/assets/index.html).
+The example and local lessons stay in that browser. **New lesson** provides a
+prompt for a chat-only agent. A file-capable agent can turn a [lesson
+object](study-hq/references/guide.md) into an independent page with
+`uv run study-hq/scripts/lesson.py lesson.json lesson.html`.
+
+The same HTML supports the existing Projects Study HQ host. Local changes do
+not publish the artifact, change its database, or update Claude account skills.
+To check the page with Chrome installed, run `cd tests && bun install --frozen-lockfile && bun run test`.
+The tests block network requests and simulate the host.
 
 ## Adding or changing a skill
 

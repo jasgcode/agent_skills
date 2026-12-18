@@ -15,3 +15,7 @@ Maintainability is the work a reader must do to understand code. Track two axes:
 - Before adding a layer or a piece of state, ask: does this reduce reader load somewhere else by at least as much?
 
 **The test:** Can a new reader answer "where does X come from?" and "what can change X?" in under 30 seconds? If not, cut layers or cut state.
+
+## When reporting work
+
+Give the result and its consequence together. Keep the observable fact beside the decision it supports. After a detour, reconnect to the same goal with the last verified state and the next check. Let the agent hold the investigation history. For a returning user, the `catch-up` skill handles the full recap when available.

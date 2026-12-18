@@ -1,0 +1,4 @@
+interface:
+  display_name: "Understanding"
+  short_description: "Adapt explanations using evidence from ordinary work"
+  default_prompt: "Use $understanding to pick up from what I already know about this topic."
