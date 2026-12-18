@@ -45,7 +45,7 @@ does not prove the workers are progressing.
 
 Read the project's runbooks before touching shared infrastructure; restarts,
 state deletion, resubmission, and capacity changes follow the authority rule in
-[`../SKILL.md`](../SKILL.md).
+[`../GUIDE.md`](../GUIDE.md).
 
 For intermittent failures, compare passing and failing attempts by source version,
 config, input shard, host, device, timing, and dependency versions. Find a stable

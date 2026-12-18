@@ -2,7 +2,7 @@
 
 Run an open-ended question as a durable sequence of falsifiable experiments that
 survives sessions, agents, and handoffs. The experiment contract, rules,
-handoff, and close-out live in [`../SKILL.md`](../SKILL.md).
+handoff, and close-out live in [`../GUIDE.md`](../GUIDE.md).
 
 ## Start
 

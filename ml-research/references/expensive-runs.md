@@ -10,7 +10,7 @@ production run needs a durable run record and a named monitoring owner.
 
 Identify the decision owner, spending or resource limit, monitoring cadence,
 escalation channel, and which actions need approval (see the authority rule in
-[`../SKILL.md`](../SKILL.md)).
+[`../GUIDE.md`](../GUIDE.md)).
 
 ## Launch
 

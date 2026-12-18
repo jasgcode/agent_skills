@@ -98,8 +98,9 @@ the [Agent Skills spec](https://agentskills.io/specification) and Anthropic's
 - `name` matches the directory: 1-64 chars, lowercase letters, digits, single hyphens.
 - `description` is at most 1,024 chars, says what the skill does and when to
   use it, and is written in the third person.
-- `SKILL.md` stays under 500 lines; push the rest into `references/` and link
-  each file from `SKILL.md` directly (one hop, not a chain).
+- Keep each `SKILL.md` under 150 whitespace-separated words including frontmatter.
+  The validator flags longer entries. Link detailed procedures in `GUIDE.md`
+  and specialized material in `references/` from the entry.
 - Reference files over 100 lines open with a table of contents.
 - Every relative link resolves.
 - Two skills with the same `name` (say, a top-level skill and a copy in a
@@ -117,8 +118,8 @@ keys and drops `agents/`, so a skill can keep its host-specific fields here.
 
 ## Third-party skills
 
-`create-verification-skill` and `maintain-verification-skill` are unmodified
-copies of cursor/plugins pstack @ `ecaecf2`. They generate and audit a
+`create-verification-skill` and `maintain-verification-skill` are local adaptations
+of cursor/plugins pstack @ `ecaecf2`. They generate and audit a
 project-local skill that drives the app the way a user does, to prove UI, CLI
 or service behavior at runtime. Both are manual-only (`/create-verification-skill`).
 

@@ -34,7 +34,7 @@ SKIP_PREFIXES = (".trash-", ".pstack-backups")
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 NAME_MAX = 64
 DESCRIPTION_MAX = 1024
-BODY_LINES_MAX = 500
+ENTRY_WORD_LIMIT = 150
 REFERENCE_TOC_THRESHOLD = 100
 RESERVED_NAME_WORDS = ("anthropic", "claude")
 XML_TAG_RE = re.compile(r"<[A-Za-z/][^>]*>")
@@ -150,9 +150,9 @@ def check_invocation_parity(s: Skill) -> None:
 
 
 def check_body(s: Skill, strict: bool) -> None:
-    lines = s.path.read_text(encoding="utf-8").count("\n") + 1
-    if lines > BODY_LINES_MAX:
-        s.warn(f"SKILL.md is {lines} lines (keep under {BODY_LINES_MAX}; disclose reference into files)")
+    words = len(s.path.read_text(encoding="utf-8").split())
+    if words >= ENTRY_WORD_LIMIT:
+        s.warn(f"SKILL.md is {words} words including metadata (keep under {ENTRY_WORD_LIMIT})")
 
     for md in sorted(s.dir.rglob("*.md")):
         if md != s.path and md.name == "SKILL.md":

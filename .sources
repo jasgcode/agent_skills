@@ -1,4 +1,9 @@
 # Where non-original skills came from.
+Local entry revisions (2026-12-18)
+    Shortened SKILL.md and moved procedures to GUIDE.md for architect, blast-radius, codecraft,
+    create-verification-skill, how, interrogate, maintain-verification-skill, ml-research, research-derisk,
+    research-two-modes, tdd, technical-writing, typescript-best-practices, why and writing-for-agents.
+    Keep these local changes when refreshing upstream sources. Research ordering now works without a script.
 catch-up
     original read-only workflow informed by Theo Browne's tstack catch-up (read 2026-12-17)
     https://github.com/t3dotgg/tstack/blob/main/skills/catch-up/SKILL.md
