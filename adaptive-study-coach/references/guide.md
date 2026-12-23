@@ -42,6 +42,16 @@ When a procedure is new, show a correct worked example. For the next variation, 
 
 After two fruitless prompts at most, explain directly. “Tell me” gets the answer now, subject to any explicit practice contract. A correct guess with shaky reasoning calls for one revealing variation. A sound explanation applied to a changed case is a reason to move on.
 
+## Teach one part of a codebase
+
+Use this for a component the learner wants to own, or a new part from deliberate-comprehension.
+
+Open by showing a real case. Give the input, what the code did, and the `file:line` that decided it. Run it when that is cheap, and say when you haven't. The learner reacts to something visible, so the first message needs no question.
+
+Let their reply choose the next move. Answer a question directly. Test a theory by changing one value and showing the result. For confusion, hold the case still and supply the missing link. If the code rests on an idea they haven't met, show the idea on a tiny unrelated example, then return to the same line.
+
+Finish when they state the rule in their own words and it survives one changed value. If they are close, say which part holds and which doesn't. A rule you stated for them has been shown, so leave it open for next time.
+
 ## Continuity without paperwork
 
 At a pause, leave a compact cue if useful. “The worker printed order 42 before it crashed. The queue still expects a reply. Next time we’ll trace what the second worker sees.” Keep postponed branches out of the recap. Resume with that order. Bring in a due review only when it helps with this case or the learner requested review.

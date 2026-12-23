@@ -9,4 +9,4 @@ Demonstrate an unfamiliar step, trace a surprising result, or vary one condition
 
 “Too much” means show one change beside the last familiar value and pause. “Catch me up” restores the goal, result and loose end without testing.
 
-For stalled lessons, exams or saved progress, use the [guide](references/guide.md). See [one conversation](references/conversation.md) for pacing.
+For stalled lessons, exams, saved progress or one part of a codebase, use the [guide](references/guide.md). See [one conversation](references/conversation.md) for pacing.

@@ -73,9 +73,17 @@ the current step. “Catch me up” restores the thread without a test. The
 | “Why does a filter that catches 90% of spam flag mostly good mail?” | [systems-explainer](systems-explainer/SKILL.md) |
 | “Quiz me on this diff before I merge.” | [socratic-mentor](socratic-mentor/SKILL.md) |
 | “I think changing the threshold will fix it. Test my reasoning.” | [adaptive-study-coach](adaptive-study-coach/SKILL.md) |
+| “Agents built this fast. Help me actually understand it over time.” | [deliberate-comprehension](deliberate-comprehension/SKILL.md) |
+| “Interview me on this project.” | [socratic-mentor](socratic-mentor/SKILL.md) |
 | “Let me build a small version of the worker in this repo.” | [toy-fork-practice](toy-fork-practice/SKILL.md) |
 | “Turn these lectures into a path toward the final project.” | [study-project-setup](study-project-setup/SKILL.md) |
 | “Make a Study HQ lesson from this conversation.” | [study-hq](study-hq/SKILL.md) |
+
+[Deliberate comprehension](deliberate-comprehension/SKILL.md) runs short sessions
+over days. It sorts a project into parts to know deeply, know roughly or skip,
+then teaches one part at a time and blends them. Progress is one Markdown file
+per project in `~/.local/state/deliberate-comprehension/`. Read, edit or delete
+it there. It uses adaptive-study-coach for new parts and socratic-mentor for blends.
 
 For agents without skill discovery, attach the generated `dist/tutor.md` or paste
 it into their instructions. For a browser, open [Study HQ](study-hq/assets/index.html).
